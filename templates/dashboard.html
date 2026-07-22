@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Agentic AI Study Planner</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+
+<div class="container">
+
+    <h1>📚 Agentic AI Study Planner</h1>
+
+    <div class="info">
+
+        <div class="card">
+            <h3>📖 Subject</h3>
+            <p>{{ subject }}</p>
+        </div>
+
+        <div class="card">
+            <h3>⏰ Daily Hours</h3>
+            <p>{{ hours }} Hours</p>
+        </div>
+
+        <div class="card">
+            <h3>📅 Exam Date</h3>
+            <p>{{ exam }}</p>
+        </div>
+
+    </div>
+
+    <div class="card">
+        <h2>🤖 AI Study Plan</h2>
+
+        <pre>{{ study_plan }}</pre>
+    </div>
+
+<div class="card">
+
+    <h2>✅ Today's Tasks</h2>
+
+    {% for task in tasks %}
+
+        <label>
+            <input type="checkbox">
+            {{ task }}
+        </label>
+
+        <br><br>
+
+    {% endfor %}
+
+</div>
+    <div class="card">
+    <h2>🔔 Reminder Agent</h2>
+    <pre>{{ reminder }}</pre>
+</div>
+
+    <div class="card">
+
+        <h2>📊 Progress</h2>
+
+        <progress id="progressBar" value="0" max="100"></progress>
+
+        <p id="percentage">0% Completed</p>
+
+    </div>
+    <div class="card">
+
+    <h2>⏳ Study Timer</h2>
+
+    <h1 id="timer">25:00</h1>
+
+    <button onclick="startTimer()">Start</button>
+
+    <button onclick="resetTimer()">Reset</button>
+
+</div>
+
+    <div class="buttons">
+
+        <a href="/">➕ New Plan</a>
+
+        <a href="/history">📜 History</a>
+
+        <a href="/performance">📊 Performance</a>
+
+        <a href="/about">ℹ️ About Project</a>
+
+        <button onclick="toggleTheme()">🌙 Dark Mode</button>
+
+    </div>
+    <div class="card">
+
+    <h2>🌟 Motivation</h2>
+
+    <h3>{{ quote }}</h3>
+
+</div>
+
+</div>
+
+<script src="{{ url_for('static', filename='script.js') }}"></script>
+<footer>
+    <p>© 2026 Agentic AI Study Planner | IBM SkillsBuild Project</p>
+</footer>
+</body>
+</html>

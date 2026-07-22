@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>Study History</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='style.css') }}">
+
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>📚 Previous Study Plans</h1>
+
+{% for plan in plans %}
+
+<div class="card">
+
+<h2>{{ plan[1] }}</h2>
+
+<p><b>Hours:</b> {{ plan[2] }}</p>
+
+<p><b>Exam:</b> {{ plan[3] }}</p>
+
+<pre>{{ plan[4] }}</pre>
+
+</div>
+
+{% endfor %}
+
+<a href="/">⬅ Back</a>
+
+</div>
+<footer>
+    <p>© 2026 Agentic AI Study Planner | IBM SkillsBuild Project</p>
+</footer>
+</body>
+
+</html>
